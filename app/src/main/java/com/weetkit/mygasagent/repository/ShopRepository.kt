@@ -10,5 +10,5 @@ class ShopRepository(private val apiService: ApiService) {
         return apiService.createShop(request)
     }
 
-    suspend fun fetchShops() = apiService.shops()
+    suspend fun fetchShops() = apiService.shops().data
 }

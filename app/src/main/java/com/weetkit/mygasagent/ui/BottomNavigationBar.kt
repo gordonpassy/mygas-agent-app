@@ -20,12 +20,14 @@ import com.weetkit.mygasagent.ui.view.HomeScreen
 import com.weetkit.mygasagent.ui.view.OrderScreen
 import com.weetkit.mygasagent.ui.view.ProfileScreen
 import com.weetkit.mygasagent.ui.view.ShopFormScreen
+import com.weetkit.mygasagent.viewmodel.ShopViewModel
 import com.weetkit.mygasagent.viewmodel.StaticInfoViewModel
 import com.weetkit.mygasagent.viewmodel.ViewModelFactory
 
 @Composable
 fun BottomNavigationBar(
-    staticInfoViewModel: StaticInfoViewModel = viewModel(factory = ViewModelFactory)
+    staticInfoViewModel: StaticInfoViewModel = viewModel(factory = ViewModelFactory),
+    shopViewModel: ShopViewModel = viewModel(factory = ViewModelFactory)
 ) {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -66,6 +68,7 @@ fun BottomNavigationBar(
             modifier = Modifier.padding(paddingValues = paddingValues)) {
             composable(Screens.Home.route) {
                 HomeScreen(
+                    shopViewModel,
                     navController
                 )
             }
@@ -82,6 +85,7 @@ fun BottomNavigationBar(
             composable(route = Screens.ShopForm.route) {
                 ShopFormScreen(
                     staticInfoViewModel,
+                    shopViewModel,
                     navController
                 )
             }

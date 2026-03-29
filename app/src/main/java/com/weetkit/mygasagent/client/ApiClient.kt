@@ -8,7 +8,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object ApiClient {
-    private const val BASE_URL = "https://466f-197-232-55-181.ngrok-free.app/client-api/v1/"
+    private const val BASE_URL = "https://acdc-197-232-55-181.ngrok-free.app/client-api/v1/"
 
     val okHttpClient: OkHttpClient? = OkHttpClient.Builder()
         .addInterceptor(AuthInterceptor())

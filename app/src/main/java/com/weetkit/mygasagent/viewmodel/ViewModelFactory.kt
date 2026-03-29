@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.weetkit.mygasagent.client.ApiClient
 import com.weetkit.mygasagent.repository.AuthRepository
+import com.weetkit.mygasagent.repository.ShopRepository
 import com.weetkit.mygasagent.repository.StaticInfoRepository
 
 object ViewModelFactory : ViewModelProvider.Factory {
@@ -20,6 +21,9 @@ object ViewModelFactory : ViewModelProvider.Factory {
             modelClass.isAssignableFrom(AuthViewModel::class.java) -> {
                 val application = checkNotNull(extras[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY]) as Application
                 AuthViewModel(AuthRepository(apiService), application) as T
+            }
+            modelClass.isAssignableFrom(ShopViewModel::class.java) -> {
+                ShopViewModel(ShopRepository(apiService)) as T
             }
             else -> throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
         }

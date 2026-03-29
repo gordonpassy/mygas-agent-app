@@ -14,9 +14,9 @@ object AuthPreferences {
     val TOKEN_EXPIRY_KEY = longPreferencesKey("auth_token_expiry")
 
     // Save token to DataStore
-    suspend fun saveToken(context: Context, token: String, expiryMillis: Long) {
+    suspend fun saveToken(context: Context, token: String, expiresInSeconds: Long) {
         val now = System.currentTimeMillis()
-        val expiry = now + expiryMillis
+        val expiry = now + (expiresInSeconds * 1000)
         context.dataStore.edit { prefs ->
             prefs[TOKEN_KEY] = token
             prefs[TOKEN_EXPIRY_KEY] = expiry
