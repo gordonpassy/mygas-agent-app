@@ -51,6 +51,7 @@ dependencies {
     implementation(libs.google.accompanist.permissions)
     implementation(libs.androidx.navigation)
     implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
     implementation(libs.retrofit2)
     implementation(libs.retrofit2.converter.gson)
     implementation(libs.kotlinx.coroutines.android)
