@@ -5,11 +5,7 @@ plugins {
 
 android {
     namespace = "com.weetkit.mygasagent"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.weetkit.mygasagent"
@@ -48,6 +44,8 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.material.icons.core)
+    implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.google.accompanist.permissions)
     implementation(libs.androidx.navigation)
     implementation(libs.coil.compose)
