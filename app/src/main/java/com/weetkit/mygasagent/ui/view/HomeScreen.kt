@@ -104,22 +104,17 @@ fun ShopSummaryCard(shop: ShopListResponseDto.ShopDto) {
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Shop Summary",
+                text = shop.name,
                 style = MaterialTheme.typography.titleMedium
             )
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            Text(text = "Shop Name: ${shop.name}")
             Text(text = "Town: ${shop.town.name}")
-            Text(text = "County ID: ${shop.town.countyId}")
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            Text(
-                text = "Products:",
-                style = MaterialTheme.typography.titleSmall
-            )
+            Text(text = "Products:")
             if (shop.products.isEmpty()) {
                 Text(text = "No products available")
             } else {
